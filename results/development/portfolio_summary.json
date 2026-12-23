@@ -1,0 +1,16 @@
+{
+  "observations": 4025,
+  "mean_daily_return": 0.0003295130434782609,
+  "daily_volatility": 0.011940166554420732,
+  "direct_daily_volatility": 0.011940166554420734,
+  "daily_variance": 0.00014256757734730746,
+  "weighted_standalone_volatility": 0.014100003643092898,
+  "diversification_reduction": 0.15317989578890612,
+  "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Industry_Portfolios_daily_CSV.zip",
+  "source_sha256": "2726b844b8097e5622b53c6701987509f729e4ce6d74230bb0c4f62e74c00231",
+  "period_start": "2000-01-03",
+  "period_end": "2015-12-31",
+  "notional_usd": 100000,
+  "mean_daily_loss_usd": -32.95130434782609,
+  "daily_loss_volatility_usd": 1194.0166554420732
+}

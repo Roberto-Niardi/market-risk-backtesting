@@ -1,0 +1,32 @@
+{
+  "source_url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Industry_Portfolios_daily_CSV.zip",
+  "source_archive_sha256": "2726b844b8097e5622b53c6701987509f729e4ce6d74230bb0c4f62e74c00231",
+  "crsp_vintage": "202610",
+  "acquired_on": "2026-12-22",
+  "panel": "daily value-weighted industry returns",
+  "units_after_import": "decimal simple returns",
+  "first_date": "2000-01-03",
+  "last_date": "2025-12-31",
+  "observations": 6539,
+  "development_rows": 4025,
+  "test_rows": 2514,
+  "sectors": [
+    "NoDur",
+    "Durbl",
+    "Manuf",
+    "Enrgy",
+    "HiTec",
+    "Telcm",
+    "Shops",
+    "Hlth",
+    "Utils",
+    "Other"
+  ],
+  "return_cells": 65390,
+  "missing_cells": 0,
+  "duplicate_dates": 0,
+  "chronological": true,
+  "weekend_observations": 0,
+  "calendar_check": "No independently reconciled full historical exchange calendar; observed trading dates are used.",
+  "publication": "Raw data and per-date detailed forecasts/outcomes must remain local."
+}

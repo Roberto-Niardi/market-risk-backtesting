@@ -1,0 +1,8 @@
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.png binary
+*.pdf binary
+# The frozen protocol's original byte hash is part of the evaluation audit.
+results/frozen_protocol.json -text

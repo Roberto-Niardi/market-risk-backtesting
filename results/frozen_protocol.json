@@ -1,0 +1,112 @@
+{
+  "frozen_on": "2026-12-22",
+  "implementation_hash_convention": "SHA-256 of UTF-8 text with normalized LF line endings",
+  "implementation_sha256": {
+    "market_risk/backtest.py": "29bbdb604ff9523ca719b87c4a90ada6b3f1a0587477972618cee5018351aaf4",
+    "market_risk/data.py": "e239a7c5070cfcb8bd1fef643b0d5901519826e47c30b134b944f8c1cd221c11",
+    "market_risk/portfolio.py": "a21daae27beb2817c876c51095239430f342005337499afef2689ccae3417c96",
+    "market_risk/protocol.py": "db85fbc2a84a3c0a5a229a7411dfa23a9610996d36c18d07126f5a2892a65cd7",
+    "market_risk/risk.py": "5f7099a7406217b3452709d4745d865591865b8685be8cb3ed506cd4a4d3b1a7",
+    "run_development_backtest.py": "2d3a5ad87453a353be5f7637eb25504ba1eafa8e9983673a3ca6fc6eea4c1bb2",
+    "tests/test_backtest.py": "70ec1d7c78225f98ea2c4286a32573eac87057edb78218bf7ebda6f0eb96bdd5",
+    "tests/test_data.py": "c9f233d0d03ae98409af075d89022c4c9d9387d77c5a40bdd657d877f8d6a369",
+    "tests/test_portfolio.py": "e335cad0d3b6b8e232ca49f9ecb91ab0334e8054638fee97b3f03e7e125919ac",
+    "tests/test_protocol.py": "81649ccfe308adb489926b3ebe39243b7aa498d7947dd3f3815bf45fc2e455e6",
+    "tests/test_risk.py": "b5fe172b8641ca62aaf20019f96566df423e50bec9d5dc2adde8bde8c57bef1b"
+  },
+  "protocol": {
+    "evaluation": {
+      "bootstrap": {
+        "block_length": 20,
+        "interval_confidence": 0.95,
+        "interval_method": "percentile",
+        "method": "circular block bootstrap; resample ordered fixed-prediction observations in synchronized blocks",
+        "repetitions": 2000,
+        "scope": "full contiguous development and test periods; estimates fixed, no refitting within bootstrap; approximate under suitable dependence/stationarity",
+        "seed": 42,
+        "statistics": [
+          "breach rate",
+          "mean quantile loss",
+          "mean joint ES residual",
+          "paired quantile-score difference"
+        ]
+      },
+      "breach_rule": "loss > VaR, strictly; equality is reported separately",
+      "conditional_coverage": "joint LR with fixed nominal p vs unrestricted Markov on transitions; exactly LR_UC(transitions) + LR_IND",
+      "coverage": "two-sided exact binomial p-value under iid Bernoulli(1-alpha); full-sample Kupiec LR unconditional coverage",
+      "crisis_windows": {
+        "comparison": "calendar-year subset vs complement of that year in the corresponding evaluation period; descriptive statistics only; complement is not assumed to be tranquil",
+        "development_year": 2008,
+        "test_year": 2020
+      },
+      "es_diagnostic": "mean of q + max(loss-q,0)/(1-alpha) - ES; zero is the calibration reference for the joint VaR/ES pair; positive indicates insufficient ES relative to VaR; not a standalone conditional ES test",
+      "es_severity_descriptive": "mean realized loss and mean forecast ES on VaR breaches; undefined if no breaches",
+      "finite_sample_note": "Nominal targets remain 5% and 1%; historical order-statistic predictive exceedance can differ even under iid continuous losses, with probability (n+1-ceil(n*alpha))/(n+1).",
+      "independence": "Christoffersen first-order Markov LR with transition counts n00,n01,n10,n11; conditional on first indicator",
+      "inference_limit": "Coverage p-values assume iid hits under null; Markov/Kupiec chi-square p-values are asymptotic and can be unreliable with sparse transitions. No multiple-testing correction; statistical diagnostics are not formal model certification.",
+      "pvalue_reference": 0.05,
+      "selection_rule": "report all two models, both confidence levels, and all prescribed windows. Primary comparison uses 500-session window. Do not select or refit a method based on results in final test. Confidence intervals are diagnostic, not proof of correct calibration or model dominance.",
+      "sensitivity": "compare 250,500,1000-session windows on the same evaluation dates (intersect forecast dates if necessary). Do not retune on test.",
+      "test_use": "held-out chronological final evaluation 2016-2025; rolling updates may include past test observations, but methodology and window settings are fixed before first evaluation",
+      "var_score": "mean pinball loss; compare historical minus Gaussian on matching dates and losses; less is better"
+    },
+    "forecast": {
+      "confidence_levels": [
+        0.95,
+        0.99
+      ],
+      "gaussian": "plug-in loss mean and sample standard deviation (ddof=1)",
+      "historical_es": "exact quantile integral including fractional probability mass",
+      "historical_var": "inverse empirical CDF: order statistic ceil(n*alpha)",
+      "horizon_trading_days": 1,
+      "models": [
+        "gaussian",
+        "historical"
+      ],
+      "no_zero_floor": true,
+      "primary_window": 500,
+      "sensitivity_windows": [
+        250,
+        1000
+      ],
+      "window_rule": "previous n observed trading sessions, excluding forecast date; update after each realized day"
+    },
+    "portfolio": {
+      "loss_sign": "negative portfolio simple return",
+      "notional_rule": "fixed for daily P&L",
+      "notional_usd": 100000,
+      "rebalance": "daily",
+      "sector_weights": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
+    },
+    "publication": "Do not redistribute the source dataset or detailed per-date outcomes or forecasts. Publish source-download code, aggregate statistics/figures, tests, and reports. Data may be historically revised; this is a retrospective snapshot, not an actual historical point-in-time feed.",
+    "returns": {
+      "development_end": "2015-12-31",
+      "development_rows": 4025,
+      "end": "2025-12-31",
+      "start": "2000-01-01",
+      "test_end": "2025-12-31",
+      "test_rows": 2514,
+      "test_start": "2016-01-01"
+    },
+    "schema_version": 1,
+    "source": {
+      "acquired_on": "2026-12-22",
+      "archive_sha256": "2726b844b8097e5622b53c6701987509f729e4ce6d74230bb0c4f62e74c00231",
+      "crsp_vintage": "202610",
+      "panel": "daily value-weighted industry returns",
+      "units_in_source": "percent",
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/10_Industry_Portfolios_daily_CSV.zip"
+    }
+  }
+}
